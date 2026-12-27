@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VICA Einstellungen</title>
+<link rel="stylesheet" href="overlay.css">
+<link rel="stylesheet" href="fenster.css">
+</head>
+<body>
+
+<div class="ov-window st-fenster">
+  <div class="ov-glass st-ruhe" id="glas">
+    <div class="ov-card st-karte">
+
+      <header class="ov-head st-kopf" id="kopf">
+        <span class="ov-tool-icon" aria-hidden="true"><img class="st-zeichen" src="VICA-Icon-invers.svg" alt=""></span>
+        <div class="ov-title"><strong>VICA</strong><span data-en="Settings">Einstellungen</span></div>
+        <button class="ov-icon-button" id="schliessen" aria-label="Schließen" data-en-label="Close">
+          <svg class="ov-icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+
+      <div class="st-haupt">
+        <nav class="st-nav" role="tablist" aria-orientation="vertical" aria-label="Bereiche" data-en-label="Sections">
+          <button role="tab" id="tab-allgemein" aria-controls="seite-allgemein" aria-selected="true">
+            <svg class="ov-icon" viewBox="0 0 24 24"><path d="M3 12a5 5 0 0 1 5-5h8a5 5 0 0 1 0 10H8a5 5 0 0 1-5-5z"/><circle cx="16" cy="12" r="2"/></svg>
+            <span data-en="General">Allgemein</span>
+          </button>
+          <button role="tab" id="tab-tasten" aria-controls="seite-tasten" aria-selected="false" tabindex="-1">
+            <svg class="ov-icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg>
+            <span data-en="Shortcuts">Tasten</span>
+          </button>
+          <button role="tab" id="tab-postfach" aria-controls="seite-postfach" aria-selected="false" tabindex="-1">
+            <svg class="ov-icon" viewBox="0 0 24 24"><path d="M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h4.5a3.5 3.5 0 0 0 7 0H20"/></svg>
+            <span data-en="Inbox">Postfach</span>
+          </button>
+          <button role="tab" id="tab-video" aria-controls="seite-video" aria-selected="false" tabindex="-1">
+            <svg class="ov-icon" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3"/></svg>
+            <span>Video</span>
+          </button>
+          <div class="st-trenner" role="presentation"></div>
+          <button role="tab" id="tab-korrektur" aria-controls="seite-korrektur" aria-selected="false" tabindex="-1">
+            <svg class="ov-icon" viewBox="0 0 24 24"><path d="M4 7h11M4 12h7M4 17h5"/><path d="M13 16l3 3 5-6"/></svg>
+            <span data-en="Correction">Korrektur</span>
+            <span class="st-marke" id="korrektur-marke" data-an="false">Aus</span>
+          </button>
+        </nav>
+
+        <div class="st-seiten">
+
+          <!-- Allgemein -->
+          <section class="st-seite" role="tabpanel" id="seite-allgemein" aria-labelledby="tab-allgemein">
+            <div class="st-gruppe">
+              <div class="st-zeile">
+                <div>
+                  <div class="st-name" id="autostart-name" data-en="Start with Windows">Mit Windows starten</div>
+                  <p class="st-hinweis" data-en="VICA starts at sign-in and waits in the tray.">VICA startet beim Anmelden und wartet im Tray.</p>
+                </div>
+                <button class="st-schalter" role="switch" id="autostart" aria-checked="false" aria-labelledby="autostart-name"></button>
+              </div>
+              <div class="st-zeile">
+                <div class="st-name" id="sprache-name" data-en="Language">Sprache</div>
+                <div class="st-wahl" role="radiogroup" id="sprache" aria-labelledby="sprache-name">
+                  <button role="radio" data-wert="de" aria-checked="false" lang="de">Deutsch</button>
+                  <button role="radio" data-wert="en" aria-checked="false" lang="en">English</button>
+                </div>
+              </div>
+              <p class="st-meldung" id="msg-allgemein" role="alert"></p>
+            </div>
+            <div class="st-gruppe">
+              <h2 class="st-titel">Overlay</h2>
+              <div class="st-zeile" style="min-height:22px">
+                <label class="st-name" for="dim" data-en="Overlay dimming">Sättigung des Overlays</label>
+                <span class="st-wert" id="dim-wert"></span>
+              </div>
+              <input class="st-regler" type="range" id="dim" step="1">
+              <p class="st-hinweis" data-en="How much the screen is dimmed while you select an area.">Wie stark der Bildschirm beim Auswählen abgedunkelt wird.</p>
+              <div class="st-vorschau" aria-hidden="true">
+                <div class="st-linien"><i></i><i></i><i></i></div>
+                <div class="st-dunkel" id="dim-flaeche"></div>
+                <div class="st-auswahl"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tasten -->
+          <section class="st-seite" role="tabpanel" id="seite-tasten" aria-labelledby="tab-tasten" hidden>
+            <div class="st-gruppe">
+              <div id="tasten"></div>
+            </div>
+            <div class="st-gruppe">
+              <div class="st-zeile" style="min-height:32px">
+                <p class="st-hinweis" id="tasten-hinweis" aria-live="polite"></p>
+                <button class="ov-action ov-quiet" id="tasten-standard" data-en="Default shortcuts" hidden>Standardtasten</button>
+              </div>
+              <p class="st-meldung" id="msg-tasten" role="alert"></p>
+            </div>
+          </section>
+
+          <!-- Postfach -->
+          <section class="st-seite" role="tabpanel" id="seite-postfach" aria-labelledby="tab-postfach" hidden>
+            <div class="st-gruppe">
+              <h2 class="st-titel" data-en="Location">Ort</h2>
+              <div class="st-feld">
+                <svg class="ov-icon" viewBox="0 0 24 24"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
+                <span id="postfach"></span>
+              </div>
+              <div class="st-knoepfe">
+                <button class="ov-action" id="waehlen" data-en="Choose folder …">Ordner wählen …</button>
+                <button class="ov-action ov-quiet" id="oeffnen"></button>
+                <button class="ov-action ov-quiet" id="standard" data-en="Default" hidden>Standard</button>
+              </div>
+              <p class="st-meldung" id="msg-postfach" role="alert"></p>
+            </div>
+            <div class="st-gruppe">
+              <div class="st-zeile">
+                <div class="st-name" id="ordner-name" data-en="New folder every">Neuer Ordner je</div>
+                <div class="st-wahl" role="radiogroup" id="ordner" aria-labelledby="ordner-name">
+                  <button role="radio" data-wert="tag" aria-checked="false" data-en="Day">Tag</button>
+                  <button role="radio" data-wert="woche" aria-checked="false" data-en="Week">Woche</button>
+                  <button role="radio" data-wert="monat" aria-checked="false" data-en="Month">Monat</button>
+                </div>
+              </div>
+              <p class="st-hinweis" id="ordner-hinweis"></p>
+            </div>
+          </section>
+
+          <!-- Video -->
+          <section class="st-seite" role="tabpanel" id="seite-video" aria-labelledby="tab-video" hidden>
+            <div class="st-gruppe">
+              <h2 class="st-titel" id="qualitaet-name" data-en="Quality">Qualität</h2>
+              <ul class="st-liste" role="radiogroup" id="qualitaet" aria-labelledby="qualitaet-name">
+                <li><button role="radio" data-wert="original" aria-checked="false"><span class="st-punkt"></span><span>Original</span><span class="st-neben" data-en="Area 1 : 1, up to 4K">Bereich 1 : 1, bis 4K</span></button></li>
+                <li><button role="radio" data-wert="fullhd" aria-checked="false"><span class="st-punkt"></span><span>Full HD</span><span class="st-neben" data-en="up to 1920 × 1080">höchstens 1920 × 1080</span></button></li>
+                <li><button role="radio" data-wert="kompakt" aria-checked="false"><span class="st-punkt"></span><span data-en="Compact">Kompakt</span><span class="st-neben" data-en="up to 1280 × 720">höchstens 1280 × 720</span></button></li>
+              </ul>
+              <p class="st-meldung" id="msg-qualitaet" role="alert"></p>
+            </div>
+            <div class="st-gruppe">
+              <p class="st-hinweis" data-en="Calm images take hardly any space. Heavy motion is capped, at 4K to about 60 MB per minute. Applies from the next video.">Ruhige Bilder kosten kaum Platz. Starke Bewegung ist gedeckelt, bei 4K auf rund 60 MB pro Minute. Gilt ab dem nächsten Video.</p>
+            </div>
+          </section>
+
+          <!-- Korrektur -->
+          <section class="st-seite" role="tabpanel" id="seite-korrektur" aria-labelledby="tab-korrektur" hidden>
+
+            <!-- Zustand: nicht eingerichtet (Standard) -->
+            <div id="k-aus">
+              <p class="st-absatz" data-en="Fix selected text with one shortcut: spelling only, with grammar, or following your own command.">Markierten Text mit einer Taste korrigieren: nur die Rechtschreibung, mit Grammatik oder nach deinem eigenen Befehl.</p>
+              <ul class="st-fakten">
+                <li><svg class="ov-icon" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><span data-en="The correction uses an AI. It stays off until you set it up.">Die Korrektur nutzt eine KI. Sie bleibt aus, bis du sie einrichtest.</span></li>
+                <li><svg class="ov-icon" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1.3A4.5 4.5 0 0 1 17.5 18z"/></svg><span data-en="Once it is on, the selected text goes to the provider you choose: Anthropic, OpenAI, OpenRouter or a service of your own. With Ollama it stays on your computer.">Ist sie an, geht der markierte Text an den Anbieter, den du wählst: Anthropic, OpenAI, OpenRouter oder ein eigener Dienst. Mit Ollama bleibt er auf deinem Rechner.</span></li>
+                <li><svg class="ov-icon" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg><span data-en="Online providers need your own API key. Its account pays the cost, at Anthropic roughly 20 cents per 1,000 corrections. Ollama costs nothing.">Anbieter im Netz brauchen deinen eigenen API-Schlüssel. Dessen Konto trägt die Kosten, bei Anthropic rund 20 Cent je 1.000 Korrekturen. Ollama kostet nichts.</span></li>
+              </ul>
+              <div class="st-knoepfe">
+                <button class="ov-action ov-primary" id="k-start" data-en="Set up correction">Korrektur einrichten</button>
+              </div>
+            </div>
+
+            <!-- Zustand: Einrichtung in drei Schritten: Anbieter, Schluessel, Modell und Test -->
+            <div id="k-einrichten" hidden>
+              <ol class="st-schritte" id="k-schritte">
+                <li data-schritt="1"><b>1</b><span data-en="Provider">Anbieter</span></li>
+                <li data-schritt="2"><b>2</b><span data-en="API key">API-Schlüssel</span></li>
+                <li data-schritt="3"><b>3</b><span data-en="Model and test">Modell und Test</span></li>
+              </ol>
+
+              <div data-schritt="1">
+                <p class="st-absatz" data-en="On the shortcut, VICA sends the selected text to the provider and inserts the corrected version.">Auf Tastendruck schickt VICA den markierten Text an den Anbieter und setzt die korrigierte Fassung ein.</p>
+                <div class="st-zeile">
+                  <div class="st-name" id="k-anbieter-name" data-en="Provider">Anbieter</div>
+                  <div class="st-auswahl">
+                    <button class="st-auswahl-knopf" id="k-anbieter-knopf" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="k-anbieter-name k-anbieter-text">
+                      <span id="k-anbieter-text"></span>
+                      <svg class="ov-icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="st-auswahl-liste st-eng" id="k-anbieter-liste" role="listbox" aria-labelledby="k-anbieter-name" hidden></div>
+                  </div>
+                </div>
+                <div class="st-zeile" id="k-adresse-zeile" hidden>
+                  <div>
+                    <div class="st-name" id="k-adresse-name" data-en="Address">Adresse</div>
+                    <p class="st-hinweis" id="k-adresse-hinweis"></p>
+                  </div>
+                  <label class="st-feld st-breit"><input id="k-adresse-feld" type="text" autocomplete="off" spellcheck="false" aria-labelledby="k-adresse-name"></label>
+                </div>
+                <div class="st-zeile"><div class="st-name" data-en="Sent">Gesendet wird</div><span class="st-hinweis" id="k-gesendet"></span></div>
+                <p class="st-meldung" id="msg-anbieter" role="alert"></p>
+                <div class="st-knoepfe">
+                  <button class="ov-action ov-primary" id="k-anbieter-weiter" data-en="Continue">Weiter</button>
+                  <button class="ov-action ov-quiet" data-abbruch data-en="Cancel">Abbrechen</button>
+                </div>
+              </div>
+
+              <div data-schritt="2" hidden>
+                <label class="st-feld" for="k-schluessel-feld">
+                  <svg class="ov-icon" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>
+                  <input id="k-schluessel-feld" type="password" autocomplete="off" spellcheck="false">
+                </label>
+                <p class="st-hinweis" style="margin-top:10px" data-en="The key is kept in the Windows Credential Manager, never in a file.">Der Schlüssel liegt in der Windows-Anmeldeinformationsverwaltung, nie in einer Datei.</p>
+                <p class="st-hinweis" style="margin-top:6px" id="k-workspace" data-en="The key must be scoped to one workspace.">Der Schlüssel muss für genau einen Workspace gelten.</p>
+                <p class="st-hinweis" style="margin-top:6px"><button class="st-verweis" id="k-konsole"></button></p>
+                <p class="st-meldung" id="msg-schluessel" role="alert"></p>
+                <div class="st-knoepfe">
+                  <button class="ov-action ov-primary" id="k-schluessel-weiter" data-en="Continue">Weiter</button>
+                  <button class="ov-action ov-quiet" id="k-schluessel-zurueck" data-en="Back">Zurück</button>
+                </div>
+              </div>
+
+              <div data-schritt="3" hidden>
+                <div class="st-zeile">
+                  <div class="st-name" id="k-modell-name" data-en="Model">Modell</div>
+                  <div class="st-auswahl st-breit">
+                    <label class="st-feld"><input id="k-modell-feld" type="text" role="combobox" aria-expanded="false" aria-controls="k-modell-liste" aria-labelledby="k-modell-name" autocomplete="off" spellcheck="false"></label>
+                    <div class="st-auswahl-liste st-eng st-rollt" id="k-modell-liste" role="listbox" aria-labelledby="k-modell-name" hidden></div>
+                  </div>
+                </div>
+                <p class="st-hinweis" id="k-modell-hinweis"></p>
+                <p class="st-absatz" id="k-test-text" style="margin-top:14px"></p>
+                <div class="st-probe" id="k-probe" hidden>
+                  <div><small data-en="Before">Vorher</small><span class="st-alt" id="k-vorher"></span></div>
+                  <div><small data-en="After">Nachher</small><span id="k-nachher"></span></div>
+                </div>
+                <p class="st-meldung" id="msg-test" role="alert"></p>
+                <div class="st-knoepfe">
+                  <button class="ov-action ov-primary" id="k-testen" data-en="Test connection">Verbindung testen</button>
+                  <button class="ov-action ov-primary" id="k-aktivieren" data-en="Turn on correction" hidden>Korrektur aktivieren</button>
+                  <button class="ov-action ov-quiet" id="k-test-zurueck" data-en="Back">Zurück</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zustand: eingerichtet -->
+            <div id="k-an" hidden>
+              <div class="st-gruppe">
+                <div class="st-zeile">
+                  <div>
+                    <div class="st-name" id="k-name" data-en="Correction">Korrektur</div>
+                    <p class="st-hinweis" id="k-anleitung"></p>
+                  </div>
+                  <button class="st-schalter" role="switch" id="k-schalter" aria-checked="false" aria-labelledby="k-name"></button>
+                </div>
+              </div>
+
+              <div class="st-gruppe">
+                <!-- Eine Taste, drei Arbeitsweisen: das Dropdown legt fest, was die Taste ausfuehrt -->
+                <div class="st-zeile">
+                  <div class="st-name" id="k-modus-name"></div>
+                  <div class="st-auswahl" id="k-modus">
+                    <button class="st-auswahl-knopf" id="k-modus-knopf" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="k-modus-name k-modus-text">
+                      <span id="k-modus-text"></span>
+                      <svg class="ov-icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="st-auswahl-liste" id="k-modus-liste" role="listbox" aria-labelledby="k-modus-name" hidden>
+                      <button role="option" data-wert="rechtschreibung" aria-selected="false"><span data-en="Spelling only">Nur Rechtschreibung</span><small data-en="Spelling, punctuation, capitalisation">Rechtschreibung, Zeichensetzung, Groß und Klein</small></button>
+                      <button role="option" data-wert="grammatik" aria-selected="false"><span data-en="Spelling and grammar">Rechtschreibung und Grammatik</span><small data-en="Grammar too, without rewriting">Auch Grammatik, ohne umzuschreiben</small></button>
+                      <button role="option" data-wert="custom" aria-selected="false"><span data-en="Custom command">Eigener Befehl</span><small data-en="Rewrite by your command or language profile">Umschreiben nach deinem Befehl oder Sprachprofil</small></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="k-teil-rechtschreibung">
+                  <p class="st-hinweis" data-en="Fixes spelling, punctuation and capitalisation. Grammar, wording and sentence structure stay as they are.">Korrigiert Rechtschreibung, Zeichensetzung, Groß- und Kleinschreibung. Grammatik, Wortwahl und Satzbau bleiben, wie sie sind.</p>
+                </div>
+
+                <div id="k-teil-grammatik" hidden>
+                  <p class="st-hinweis" data-en="Fixes grammar as well. Wording and sentence structure stay, nothing is rewritten.">Korrigiert zusätzlich die Grammatik. Wortwahl und Satzbau bleiben, es wird nichts umgeschrieben.</p>
+                </div>
+
+                <div id="k-teil-custom" hidden>
+                  <div class="st-kopfzeile">
+                    <h2 class="st-titel" id="k-quelle-name" data-en="Instruction">Vorgabe</h2>
+                    <div class="st-wahl" role="radiogroup" id="k-quelle" aria-labelledby="k-quelle-name">
+                      <button role="radio" data-wert="text" aria-checked="false" data-en="Write command">Befehl schreiben</button>
+                      <button role="radio" data-wert="profil" aria-checked="false" data-en="Load language profile">Sprachprofil laden</button>
+                    </div>
+                  </div>
+                  <div id="k-teil-text">
+                    <textarea class="st-text" id="k-befehl" spellcheck="false" aria-label="Dein Befehl" data-en-label="Your command"></textarea>
+                    <div class="st-zeile" style="min-height:30px">
+                      <p class="st-hinweis" data-en="The command may change wording and sentence structure.">Der Befehl darf Wortwahl und Satzbau ändern.</p>
+                      <button class="ov-action ov-quiet" id="k-beispiel" data-en="Use example" hidden>Beispiel einsetzen</button>
+                    </div>
+                  </div>
+                  <div id="k-teil-profil" hidden>
+                    <div class="st-reihe" style="flex-wrap:nowrap">
+                      <div class="st-feld" style="flex:1; min-width:0">
+                        <svg class="ov-icon" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+                        <span id="k-profil"></span>
+                      </div>
+                      <button class="ov-action" id="k-profil-waehlen" data-en="Choose file …">Datei wählen …</button>
+                    </div>
+                    <p class="st-hinweis" style="margin-top:10px" data-en="A Markdown file (.md) describing your own way of writing. VICA reads it fresh on every use and sends it along.">Eine Markdown-Datei (.md), die deine eigene Ausdrucksweise beschreibt. VICA liest sie bei jedem Aufruf frisch und sendet sie mit.</p>
+                  </div>
+                </div>
+                <p class="st-meldung" id="msg-modus" role="alert"></p>
+              </div>
+
+              <div class="st-gruppe">
+                <div class="st-zeile">
+                  <div>
+                    <div class="st-name" data-en="Provider">Anbieter</div>
+                    <p class="st-hinweis" id="k-anbieter"></p>
+                  </div>
+                  <div class="st-reihe">
+                    <button class="ov-action ov-quiet" id="k-aendern" data-en="Change">Ändern</button>
+                    <button class="ov-action ov-quiet" id="k-entfernen" data-en="Remove">Entfernen</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <footer class="ov-foot st-fuss">
+        <div class="ov-status" id="status" aria-live="polite"></div>
+        <div class="ov-help" id="fuss"></div>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<script>
+  const invoke = window.__TAURI__.core.invoke;
+  const PRODUKT = 'VICA';
+  const $ = id => document.getElementById(id);
+
+  let sprache = 'de';
+  let S = null;                       // letzter Stand der Einstellungen
+  const t = (de, en) => sprache === 'en' ? en : de;
+
+  // ---------- Texte ----------
+  function texteZeigen() {
+    document.documentElement.lang = sprache;
+    document.title = PRODUKT + ' ' + t('Einstellungen', 'Settings');
+    for (const el of document.querySelectorAll('[data-en]')) {
+      if (el.dataset.de === undefined) el.dataset.de = el.textContent;
+      el.textContent = t(el.dataset.de, el.dataset.en);
+    }
+    for (const el of document.querySelectorAll('[data-en-label]')) {
+      if (el.dataset.deLabel === undefined) el.dataset.deLabel = el.getAttribute('aria-label');
+      el.setAttribute('aria-label', t(el.dataset.deLabel, el.dataset.enLabel));
+    }
+    for (const el of document.querySelectorAll('[data-en-placeholder]')) {
+      if (el.dataset.dePlaceholder === undefined) el.dataset.dePlaceholder = el.placeholder;
+      el.placeholder = t(el.dataset.dePlaceholder, el.dataset.enPlaceholder);
+    }
+  }
+
+  // ---------- Fusszeile: Rueckmeldung ----------
+  let statusUhr = 0;
+  function statusRuhe() {
+    const s = $('status');
+    s.removeAttribute('data-kind');
+    s.textContent = t('Änderungen gelten sofort', 'Changes apply immediately');
+  }
+  function status(art, text, bleibt) {
+    clearTimeout(statusUhr);
+    const s = $('status');
+    s.dataset.kind = art;
+    s.textContent = text;
+    if (!bleibt) statusUhr = setTimeout(statusRuhe, 1800);
+  }
+  const gespeichert = () => status('success', t('Gespeichert', 'Saved'));
+  const fehler = e => t('Ließ sich nicht ändern: ', 'Could not be changed: ') + e;
+  const aktiv = an => $('glas').classList.toggle('st-ruhe', !an);
+
+  // ---------- Bereiche links ----------
+  const tabs = [...document.querySelectorAll('.st-nav [role=tab]')];
+  function bereich(id) {
+    if (aufnahme) aufnahmeEnde();
+    for (const tab of tabs) {
+      const an = tab.id === 'tab-' + id;
+      tab.setAttribute('aria-selected', String(an));
+      tab.tabIndex = an ? 0 : -1;
+      $(tab.getAttribute('aria-controls')).hidden = !an;
+    }
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => bereich(tab.id.slice(4)));
+    tab.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      n.focus(); bereich(n.id.slice(4));
+    });
+  });
+
+  // ---------- Bausteine ----------
+  function schalter(el, an) { el.setAttribute('aria-checked', String(an)); }
+  function wahl(gruppe, setzen) {
+    const liste = [...gruppe.querySelectorAll('[role=radio]')];
+    liste.forEach((b, i) => {
+      b.addEventListener('click', () => setzen(b.dataset.wert));
+      b.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const n = liste[(i + d + liste.length) % liste.length];
+        n.focus(); setzen(n.dataset.wert);
+      });
+    });
+    return wert => liste.forEach(b => { const an = b.dataset.wert === wert; b.setAttribute('aria-checked', String(an)); b.tabIndex = an ? 0 : -1; });
+  }
+  const taste = text => text.split('+').map(k => '<kbd>' + k + '</kbd>').join('+');
+
+  // ---------- Alles anzeigen ----------
+  async function laden() { anwenden(await invoke('einstellungen_lesen')); }
+
+  function anwenden(s) {
+    S = s;
+    sprache = s.sprache === 'en' ? 'en' : 'de';
+    texteZeigen();
+    for (const m of document.querySelectorAll('.st-meldung')) m.textContent = '';
+    schalter($('autostart'), s.autostart);
+    spracheZeigen(sprache);
+    dim.min = s.abdunkelung_min; dim.max = s.abdunkelung_max; dim.value = s.abdunkelung; dimZeigen();
+    postfachZeigen(s.postfach, s.postfach_standard);
+    ordnerZeigen(s.ordner, s.ordner_aktuell);
+    qualitaetZeigen(s.videoqualitaet);
+    tastenZeigen(s.tasten);
+    korrekturZeigen(s.korrektur);
+    $('fuss').textContent = PRODUKT + ' ' + s.version + ' · ' + t('Weniger ist mehr', 'Less is more') + ' · ' + t('Esc schließt', 'Esc closes');
+    statusRuhe();
+  }
+
+  // ---------- Allgemein ----------
+  $('autostart').addEventListener('click', async () => {
+    try { schalter($('autostart'), await invoke('autostart_setzen', { an: $('autostart').getAttribute('aria-checked') !== 'true' })); gespeichert(); }
+    catch (e) { $('msg-allgemein').textContent = fehler(e); }
+  });
+  const spracheZeigen = wahl($('sprache'), async wert => {
+    if (wert === sprache) return;
+    try { anwenden(await invoke('sprache_setzen', { wert })); gespeichert(); }
+    catch (e) { $('msg-allgemein').textContent = fehler(e); }
+  });
+  const dim = $('dim');
+  function dimZeigen() {
+    $('dim-wert').textContent = dim.value + ' %';
+    $('dim-flaeche').style.opacity = Number(dim.value) / 100;
+    dim.style.setProperty('--st-p', ((dim.value - dim.min) / (dim.max - dim.min) * 100) + '%');
+  }
+  dim.addEventListener('input', dimZeigen);
+  dim.addEventListener('change', async () => { dim.value = await invoke('abdunkelung_setzen', { wert: Number(dim.value) }); dimZeigen(); gespeichert(); });
+
+  // ---------- Tasten ----------
+  const tastenListe = $('tasten'), tastenHinweis = $('tasten-hinweis'), tastenStandard = $('tasten-standard'), msgT = $('msg-tasten');
+  let aufnahme = null, sendet = false;
+
+  function tastenZeigen(liste, fokusId) {
+    S.tasten = liste;
+    tastenListe.innerHTML = '';
+    for (const e of liste) {
+      const zeile = document.createElement('div'); zeile.className = 'st-zeile';
+      const links = document.createElement('div'); links.className = 'st-name'; links.textContent = e.aktion;
+      if (e.taste && !e.aktiv) { const n = document.createElement('span'); n.className = 'st-neben-marke'; n.textContent = t('belegt', 'in use'); links.appendChild(n); }
+      const feld = document.createElement('button'); feld.className = 'st-tastenfeld'; feld.dataset.id = e.id;
+      const keine = t('keine', 'none');
+      feld.setAttribute('aria-label', t('Taste für ', 'Change shortcut for ') + e.aktion + t(' ändern, jetzt ', ', now ') + (e.taste || keine));
+      feld.innerHTML = e.taste ? taste(e.taste) : keine;
+      feld.addEventListener('click', () => aufnahmeStart(e.id));
+      zeile.append(links, feld); tastenListe.appendChild(zeile);
+      if (e.id === fokusId) feld.focus();
+    }
+    tastenHinweis.textContent = liste.some(e => e.taste && !e.aktiv)
+      ? t('Belegt: Ein anderes Programm hält die Taste. Ein Klick auf die Taste ändert sie.', 'In use: Another program holds the shortcut. Click the shortcut to change it.')
+      : t('Ein Klick auf eine Taste ändert sie.', 'Click a shortcut to change it.');
+    tastenStandard.hidden = liste.every(e => e.standard);
+  }
+  function aufnahmeZeigen(e) {
+    if (!aufnahme) return;
+    const teile = [];
+    if (e && e.ctrlKey) teile.push(t('Strg', 'Ctrl'));
+    if (e && e.altKey) teile.push('Alt');
+    if (e && e.shiftKey) teile.push(t('Umschalt', 'Shift'));
+    aufnahme.feld.innerHTML = teile.length ? taste(teile.join('+')) + '+ …' : t('Tasten drücken …', 'Press keys …');
+  }
+  async function aufnahmeStart(id) {
+    if (aufnahme && aufnahme.id === id) return;
+    if (aufnahme) await aufnahmeEnde();
+    const feld = tastenListe.querySelector('[data-id="' + id + '"]');
+    aufnahme = { id, feld };
+    msgT.textContent = '';
+    feld.classList.add('st-aufnahme'); feld.focus();
+    aufnahmeZeigen(); aktiv(true);
+    tastenHinweis.textContent = t('Neue Kombination drücken. Esc bricht ab, Entf entfernt die Taste.', 'Press the new combination. Esc cancels, Del removes the shortcut.');
+    tastenStandard.hidden = true;
+    await invoke('tasten_pause', { an: true });
+  }
+  async function aufnahmeEnde() {
+    if (!aufnahme) return;
+    const id = aufnahme.id; aufnahme = null; aktiv(false); msgT.textContent = '';
+    tastenZeigen(await invoke('tasten_pause', { an: false }), id);
+  }
+  async function tasteSenden(befehl, args) {
+    if (sendet || !aufnahme) return;
+    sendet = true;
+    const id = aufnahme.id;
+    try { const liste = await invoke(befehl, args); aufnahme = null; aktiv(false); msgT.textContent = ''; tastenZeigen(liste, id); gespeichert(); }
+    catch (err) { msgT.textContent = String(err); aufnahmeZeigen(); }
+    sendet = false;
+  }
+  document.addEventListener('keydown', e => {
+    if (!aufnahme) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (e.repeat) return;
+    if (['Control', 'Alt', 'Shift', 'AltGraph'].includes(e.key)) { aufnahmeZeigen(e); return; }
+    const ohne = !e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey;
+    if (e.key === 'Escape' && ohne) { aufnahmeEnde(); return; }
+    if ((e.key === 'Delete' || e.key === 'Backspace') && ohne) { tasteSenden('taste_entfernen', { id: aufnahme.id }); return; }
+    if (e.metaKey || e.key === 'Meta' || e.key === 'OS') { msgT.textContent = t('Die Windows-Taste geht nicht.', 'The Windows key does not work.'); return; }
+    tasteSenden('taste_setzen', { id: aufnahme.id, strg: e.ctrlKey, alt: e.altKey, umschalt: e.shiftKey, vk: e.keyCode });
+  }, true);
+  document.addEventListener('keyup', e => {
+    if (!aufnahme) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (e.key === 'PrintScreen') tasteSenden('taste_setzen', { id: aufnahme.id, strg: e.ctrlKey, alt: e.altKey, umschalt: e.shiftKey, vk: 44 });
+    else if (!sendet) aufnahmeZeigen(e);
+  }, true);
+  document.addEventListener('mousedown', e => { if (aufnahme && !e.target.closest('.st-tastenfeld')) aufnahmeEnde(); }, true);
+  window.addEventListener('blur', aufnahmeEnde);
+  tastenStandard.addEventListener('click', async () => { msgT.textContent = ''; tastenZeigen(await invoke('tasten_standard')); gespeichert(); });
+
+  // ---------- Postfach ----------
+  const msgP = $('msg-postfach');
+  function postfachZeigen(pfad, istStandard) { $('postfach').textContent = pfad; $('postfach').title = pfad; $('standard').hidden = istStandard; }
+  $('waehlen').addEventListener('click', async () => {
+    msgP.textContent = '';
+    try { const p = await invoke('postfach_waehlen'); if (p) { postfachZeigen(p, false); gespeichert(); } }
+    catch (e) { msgP.textContent = fehler(e); }
+  });
+  $('standard').addEventListener('click', async () => { postfachZeigen(await invoke('postfach_standard'), true); gespeichert(); });
+  $('oeffnen').addEventListener('click', () => invoke('postfach_oeffnen'));
+  const ordnerMarkieren = wahl($('ordner'), async wert => {
+    msgP.textContent = '';
+    try { const r = await invoke('ordner_setzen', { wert }); ordnerZeigen(r.ordner, r.aktuell); gespeichert(); }
+    catch (e) { msgP.textContent = fehler(e); }
+  });
+  function ordnerZeigen(wert, aktuell) {
+    ordnerMarkieren(wert);
+    $('oeffnen').textContent = wert === 'woche' ? t('Diese Woche öffnen', 'Open this week') : wert === 'monat' ? t('Diesen Monat öffnen', 'Open this month') : t('Heute öffnen', 'Open today');
+    $('ordner-hinweis').textContent = t('Jetzt: ', 'Now: ') + aktuell + t('. Dateinamen tragen das Datum. Beim Umstellen wird nichts verschoben.', '. File names carry the date. Switching does not move anything.');
+  }
+
+  // ---------- Video ----------
+  const qualitaetZeigen = wahl($('qualitaet'), async wert => {
+    try { qualitaetZeigen(await invoke('videoqualitaet_setzen', { wert })); gespeichert(); }
+    catch (e) { $('msg-qualitaet').textContent = fehler(e); }
+  });
+
+  // ---------- Korrektur ----------
+  // Eine Taste (Standard Alt+A), drei Arbeitsweisen. Das Dropdown legt fest, was die Taste ausfuehrt:
+  // nur Rechtschreibung, Rechtschreibung und Grammatik (ohne Umschreiben) oder ein eigener Befehl.
+  // Der eigene Befehl ist ein geschriebener Satz oder ein Sprachprofil (.md-Datei).
+  // Standard: nicht eingerichtet und aus. Erst die Einrichtung (Hinweis, Schluessel, Test) schaltet sie frei.
+  const MODI = {
+    rechtschreibung: ['Nur Rechtschreibung', 'Spelling only'],
+    grammatik: ['Rechtschreibung und Grammatik', 'Spelling and grammar'],
+    custom: ['Eigener Befehl', 'Custom command'],
+  };
+  const befehlFeld = $('k-befehl');
+  function korrekturZeigen(k) {
+    S.korrektur = k;
+    const marke = $('korrektur-marke');
+    marke.dataset.an = String(k.aktiv);
+    marke.textContent = k.aktiv ? t('An', 'On') : t('Aus', 'Off');
+    if ($('k-einrichten').hidden) { $('k-aus').hidden = k.eingerichtet; $('k-an').hidden = !k.eingerichtet; }
+    schalter($('k-schalter'), k.aktiv);
+    const kt = k.taste;
+    const tut = k.modus === 'rechtschreibung' ? t(' drücken. VICA korrigiert die Rechtschreibung.', '. VICA fixes the spelling.')
+      : k.modus === 'grammatik' ? t(' drücken. VICA korrigiert Rechtschreibung und Grammatik.', '. VICA fixes spelling and grammar.')
+      : k.quelle === 'profil' ? t(' drücken. VICA schreibt ihn in deiner Ausdrucksweise um.', '. VICA rewrites it in your own way of writing.')
+      : t(' drücken. VICA schreibt ihn nach deinem Befehl um.', '. VICA rewrites it following your command.');
+    $('k-anleitung').textContent = !k.aktiv
+      ? t('Ausgeschaltet. VICA sendet nichts, die Taste ist frei.', 'Turned off. VICA sends nothing, the shortcut is free.')
+      : !k.taste ? t('Eingeschaltet, aber ohne Taste. Im Bereich Tasten eine vergeben.', 'Turned on, but without a shortcut. Assign one under Shortcuts.')
+      : t('Text markieren, ', 'Select text, press ') + kt + tut;
+    $('k-modus-name').textContent = (k.taste || t('Die Taste', 'The shortcut')) + t(' führt aus', ' runs');
+    $('k-modus-text').textContent = t(...MODI[k.modus]);
+    for (const o of document.querySelectorAll('#k-modus-liste [role=option]')) o.setAttribute('aria-selected', String(o.dataset.wert === k.modus));
+    for (const m of Object.keys(MODI)) $('k-teil-' + m).hidden = m !== k.modus;
+    quelleZeigen(k.quelle);
+    $('k-teil-text').hidden = k.quelle !== 'text';
+    $('k-teil-profil').hidden = k.quelle !== 'profil';
+    if (document.activeElement !== befehlFeld) befehlFeld.value = k.befehl;
+    $('k-beispiel').hidden = k.befehl === k.beispiel;
+    $('k-profil').textContent = k.profil || t('Noch keine Datei gewählt', 'No file chosen yet');
+    $('k-profil').title = k.profil || '';
+    $('k-profil').classList.toggle('st-leer', !k.profil);
+    $('msg-modus').textContent = k.modus === 'custom' && k.quelle === 'profil' && !k.profil
+      ? t('Ohne Datei macht die Taste nichts.', 'Without a file the shortcut does nothing.') : '';
+    $('k-anbieter').textContent = k.anbieter + ' · ' + k.modell + ' · '
+      + (k.lokal ? t('bleibt auf diesem Rechner', 'stays on this computer') : k.schluessel_da ? t('Schlüssel gespeichert', 'key stored') : t('ohne Schlüssel', 'no key'));
+  }
+  // ---------- Korrektur: Einrichtung (Anbieter, Schluessel, Modell und Test) ----------
+  const ANBIETER_TEXT = {
+    anthropic: ['Claude · eigener API-Schlüssel', 'Claude · your own API key'],
+    openai: ['Eigener API-Schlüssel', 'Your own API key'],
+    openrouter: ['Viele Modelle über einen Schlüssel', 'Many models with one key'],
+    ollama: ['Auf deinem Rechner · ohne Schlüssel', 'On your computer · no key'],
+    custom: ['Jeder Dienst, der wie OpenAI angesprochen wird', 'Any service that is addressed like OpenAI'],
+  };
+  let wahlA = 'anthropic';            // in Schritt 1 gewaehlter Anbieter; gespeichert erst mit "Weiter"
+  let modelle = null;                 // Modelle des Anbieters; null = (noch) nicht geladen
+  const anbieterInfo = id => S.korrektur.anbieter_liste.find(a => a.id === id);
+  const anbieterKnopf = $('k-anbieter-knopf'), anbieterListe = $('k-anbieter-liste');
+  const adresseFeld = $('k-adresse-feld'), modellFeld = $('k-modell-feld'), modellListe = $('k-modell-liste');
+  // Pfeiltasten in einer aufgeklappten Liste; `oben` bekommt den Fokus, wenn es ueber den ersten Eintrag hinausgeht
+  function pfeile(liste, oben) {
+    liste.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const alle = [...liste.querySelectorAll('[role=option]')], i = alle.indexOf(document.activeElement);
+      if (i + d < 0 && oben) oben.focus(); else alle[(i + d + alle.length) % alle.length].focus();
+    });
+  }
+  pfeile(anbieterListe); pfeile(modellListe, modellFeld);
+
+  // Schritt 1: Anbieter
+  function anbieterAuf(an) {
+    anbieterListe.hidden = !an; anbieterKnopf.setAttribute('aria-expanded', String(an));
+    if (an) (anbieterListe.querySelector('[aria-selected=true]') || anbieterListe.firstElementChild).focus();
+  }
+  function gesendetZeigen() {
+    const a = anbieterInfo(wahlA);
+    const lokal = a.adresse_aenderbar && /^(https?:\/\/)?(localhost|127\.\d+\.\d+\.\d+)([:\/]|$)/i.test(adresseFeld.value.trim() || a.standardadresse);
+    $('k-gesendet').textContent = t('nur der markierte Text, nur auf Tastendruck', 'only the selected text, only on the shortcut')
+      + (lokal ? t(' · bleibt auf diesem Rechner', ' · stays on this computer') : '');
+  }
+  function anbieterZeigen() {
+    const a = anbieterInfo(wahlA);
+    $('k-anbieter-text').textContent = a.name;
+    anbieterListe.innerHTML = '';
+    for (const e of S.korrektur.anbieter_liste) {
+      const b = document.createElement('button');
+      b.setAttribute('role', 'option'); b.setAttribute('aria-selected', String(e.id === wahlA));
+      const name = document.createElement('span'); name.textContent = e.name;
+      const klein = document.createElement('small'); klein.textContent = t(...ANBIETER_TEXT[e.id]);
+      b.append(name, klein);
+      b.addEventListener('click', () => {
+        anbieterAuf(false); anbieterKnopf.focus();
+        if (e.id === wahlA) return;
+        wahlA = e.id; adresseFeld.value = ''; $('msg-anbieter').textContent = '';
+        anbieterZeigen();
+      });
+      anbieterListe.appendChild(b);
+    }
+    $('k-adresse-zeile').hidden = !a.adresse_aenderbar;
+    adresseFeld.placeholder = a.standardadresse || 'https://…/v1';
+    $('k-adresse-hinweis').textContent = a.standardadresse
+      ? t('Leer: Ollama auf diesem Rechner.', 'Empty: Ollama on this computer.')
+      : t('Bis einschließlich /v1.', 'Up to and including /v1.');
+    gesendetZeigen();
+  }
+  anbieterKnopf.addEventListener('click', () => anbieterAuf(anbieterListe.hidden));
+  adresseFeld.addEventListener('input', gesendetZeigen);
+  adresseFeld.addEventListener('keydown', e => { if (e.key === 'Enter') $('k-anbieter-weiter').click(); });
+  $('k-anbieter-weiter').addEventListener('click', async () => {
+    $('msg-anbieter').textContent = '';
+    try {
+      const r = await invoke('korrektur_anbieter_setzen', { wert: wahlA, adresse: adresseFeld.value });
+      korrekturZeigen(r.korrektur); tastenZeigen(r.tasten);
+      schritt(anbieterInfo(wahlA).schluessel === 'keiner' ? 3 : 2);
+    } catch (e) { $('msg-anbieter').textContent = String(e); }
+  });
+
+  // Schritt 2: API-Schluessel (entfaellt bei Ollama)
+  function schluesselZeigen() {
+    const a = anbieterInfo(S.korrektur.anbieter_id);
+    $('k-schluessel-feld').placeholder = a.schluessel_da ? t('Gespeichert · leer lassen, um ihn zu behalten', 'Stored · leave empty to keep it')
+      : a.schluessel === 'moeglich' ? t('API-Schlüssel einfügen, falls der Dienst einen braucht', 'Paste API key if the service needs one')
+      : t('API-Schlüssel einfügen', 'Paste API key');
+    $('k-workspace').hidden = a.id !== 'anthropic';
+    $('k-konsole').hidden = !a.konsole;
+    $('k-konsole').textContent = t('Schlüssel bei ' + a.name + ' erstellen', 'Create a key at ' + a.name);
+    $('msg-schluessel').textContent = '';
+  }
+  $('k-konsole').addEventListener('click', () => invoke('korrektur_konsole_oeffnen'));
+  $('k-schluessel-zurueck').addEventListener('click', () => schritt(1));
+  $('k-schluessel-weiter').addEventListener('click', async () => {
+    const feld = $('k-schluessel-feld'), a = anbieterInfo(S.korrektur.anbieter_id), wert = feld.value.trim();
+    $('msg-schluessel').textContent = '';
+    if (!wert && (a.schluessel_da || a.schluessel === 'moeglich')) { schritt(3); return; }
+    try { korrekturZeigen((await invoke('korrektur_schluessel_setzen', { schluessel: wert })).korrektur); feld.value = ''; schritt(3); }
+    catch (e) { $('msg-schluessel').textContent = String(e); }
+  });
+  $('k-schluessel-feld').addEventListener('keydown', e => { if (e.key === 'Enter') $('k-schluessel-weiter').click(); });
+
+  // Schritt 3: Modell aus der Liste des Anbieters (oder eingetippt), dann der Test
+  function testZurueck() {
+    $('k-probe').hidden = true; $('k-testen').hidden = false; $('k-aktivieren').hidden = true; $('msg-test').textContent = '';
+  }
+  function modellAuf(an) {
+    an = an && !!modelle && modelle.length > 0;
+    if (an) {
+      const q = modellFeld.value.trim().toLowerCase();
+      // Steht schon ein Modell der Liste im Feld, zeigt die Liste alle: so laesst sich weiterblaettern
+      const genau = modelle.some(m => m.id.toLowerCase() === q);
+      const treffer = modelle.filter(m => !q || genau || m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q)).slice(0, 80);
+      modellListe.innerHTML = '';
+      for (const m of treffer) {
+        const b = document.createElement('button');
+        b.setAttribute('role', 'option'); b.setAttribute('aria-selected', String(m.id.toLowerCase() === q));
+        const name = document.createElement('span'); name.textContent = m.name;
+        b.appendChild(name);
+        if (m.name !== m.id) { const klein = document.createElement('small'); klein.textContent = m.id; b.appendChild(klein); }
+        b.addEventListener('click', () => { modellFeld.value = m.id; modellAuf(false); testZurueck(); $('k-testen').focus(); });
+        modellListe.appendChild(b);
+      }
+      an = treffer.length > 0;
+    }
+    modellListe.hidden = !an; modellFeld.setAttribute('aria-expanded', String(an));
+    if (an) modellListe.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
+  }
+  async function modelleLaden() {
+    modelle = null; modellAuf(false);
+    const h = $('k-modell-hinweis'), fuer = S.korrektur.anbieter_id + ' ' + S.korrektur.adresse;
+    h.textContent = t('Lade die Liste des Anbieters …', 'Loading the provider’s list …');
+    let l = [], grund = '';
+    try { l = await invoke('korrektur_modelle_laden'); } catch (e) { grund = String(e); }
+    if (fuer !== S.korrektur.anbieter_id + ' ' + S.korrektur.adresse || $('k-einrichten').hidden) return;   // inzwischen etwas anderes gewaehlt
+    modelle = l;
+    h.textContent = grund ? grund + t(' Die Kennung lässt sich auch eintippen.', ' You can also type the id.')
+      : l.length ? l.length + t(' Modelle zur Wahl. Tippen filtert.', ' models to choose from. Type to filter.')
+      : S.korrektur.anbieter_id === 'ollama' ? t('Ollama hat noch kein Modell. Erst eines laden (ollama pull).', 'Ollama has no model yet. Load one first (ollama pull).')
+      : t('Der Dienst nennt keine Modelle. Kennung eintippen.', 'The service lists no models. Type the id.');
+    if (document.activeElement === modellFeld) modellAuf(true);
+  }
+  function modellZeigen() {
+    modellFeld.value = S.korrektur.modell_id;
+    modellFeld.placeholder = t('Modell wählen oder Kennung eintippen', 'Choose a model or type its id');
+    $('k-test-text').textContent = S.korrektur.lokal
+      ? t('VICA schickt einen kurzen Probesatz an das Modell auf diesem Rechner. Das kostet nichts. Der erste Aufruf kann dauern, bis das Modell geladen ist.',
+          'VICA sends one short sample sentence to the model on this computer. That costs nothing. The first call can take a while until the model is loaded.')
+      : t('VICA schickt einen kurzen Probesatz. Das kostet den Bruchteil eines Cents.', 'VICA sends one short sample sentence. That costs a fraction of a cent.');
+    (S.korrektur.modell_id ? $('k-testen') : modellFeld).focus();
+    modelleLaden();
+  }
+  modellFeld.addEventListener('focus', () => modellAuf(true));
+  modellFeld.addEventListener('mousedown', () => { if (document.activeElement === modellFeld) modellAuf(modellListe.hidden); });
+  modellFeld.addEventListener('input', () => { testZurueck(); modellAuf(true); });
+  modellFeld.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); modellAuf(true); modellListe.querySelector('[role=option]')?.focus(); }
+    if (e.key === 'Enter') { modellAuf(false); $('k-testen').click(); }
+  });
+  $('k-test-zurueck').addEventListener('click', () => schritt(anbieterInfo(S.korrektur.anbieter_id).schluessel === 'keiner' ? 1 : 2));
+
+  function schritt(n) {
+    $('k-aus').hidden = true; $('k-an').hidden = true; $('k-einrichten').hidden = false;
+    for (const li of document.querySelectorAll('#k-schritte li')) li.dataset.stand = Number(li.dataset.schritt) < n ? 'fertig' : Number(li.dataset.schritt) === n ? 'jetzt' : 'offen';
+    for (const d of document.querySelectorAll('#k-einrichten > div[data-schritt]')) d.hidden = Number(d.dataset.schritt) !== n;
+    anbieterAuf(false); modellAuf(false); statusRuhe();
+    if (n === 1) {
+      wahlA = S.korrektur.anbieter_id;
+      const a = anbieterInfo(wahlA);
+      adresseFeld.value = a.adresse_aenderbar && S.korrektur.adresse !== a.standardadresse ? S.korrektur.adresse : '';
+      $('msg-anbieter').textContent = '';
+      anbieterZeigen(); anbieterKnopf.focus();
+    }
+    if (n === 2) { schluesselZeigen(); $('k-schluessel-feld').focus(); }
+    if (n === 3) { testZurueck(); modellZeigen(); }
+  }
+  function einrichtungEnde() {
+    $('k-einrichten').hidden = true; $('k-schluessel-feld').value = ''; anbieterAuf(false); modellAuf(false);
+    aktiv(false); korrekturZeigen(S.korrektur); statusRuhe();
+  }
+
+  $('k-start').addEventListener('click', () => schritt(1));
+  $('k-aendern').addEventListener('click', () => schritt(1));
+  for (const b of document.querySelectorAll('[data-abbruch]')) b.addEventListener('click', einrichtungEnde);
+  $('k-testen').addEventListener('click', async () => {
+    $('msg-test').textContent = ''; modellAuf(false);
+    $('k-testen').disabled = true; aktiv(true);
+    status('busy', t('Teste die Verbindung …', 'Testing the connection …'), true);
+    try {
+      const r = await invoke('korrektur_testen', { modell: modellFeld.value.trim() });   // speichert das Modell, wenn der Test gelingt
+      korrekturZeigen(r.korrektur);
+      $('k-vorher').textContent = r.vorher; $('k-nachher').textContent = r.nachher;
+      $('k-probe').hidden = false; $('k-testen').hidden = true; $('k-aktivieren').hidden = false; $('k-aktivieren').focus();
+      status('success', t('Verbindung steht', 'Connection works'), true);
+    } catch (e) { $('msg-test').textContent = String(e); statusRuhe(); }
+    $('k-testen').disabled = false; aktiv(false);
+  });
+  $('k-aktivieren').addEventListener('click', async () => {
+    try { const r = await invoke('korrektur_aktiv_setzen', { an: true }); S.korrektur = r.korrektur; einrichtungEnde(); tastenZeigen(r.tasten); status('success', t('Korrektur ist an', 'Correction is on')); }
+    catch (e) { $('msg-test').textContent = String(e); }
+  });
+  $('k-schalter').addEventListener('click', async () => {
+    $('msg-modus').textContent = '';
+    try { const r = await invoke('korrektur_aktiv_setzen', { an: !S.korrektur.aktiv }); korrekturZeigen(r.korrektur); tastenZeigen(r.tasten); gespeichert(); }
+    catch (e) { $('msg-modus').textContent = String(e); }
+  });
+  $('k-entfernen').addEventListener('click', async () => {
+    await invoke('korrektur_schluessel_entfernen');
+    anwenden(await invoke('einstellungen_lesen'));
+    status('success', t('Einrichtung entfernt, Korrektur ist aus', 'Setup removed, correction is off'));
+  });
+
+  // ---------- Korrektur: Dropdown, Befehl, Sprachprofil ----------
+  const modusKnopf = $('k-modus-knopf'), modusListe = $('k-modus-liste');
+  const modusOptionen = [...modusListe.querySelectorAll('[role=option]')];
+  function modusAuf(an) {
+    modusListe.hidden = !an;
+    modusKnopf.setAttribute('aria-expanded', String(an));
+    if (an) (modusOptionen.find(o => o.getAttribute('aria-selected') === 'true') || modusOptionen[0]).focus();
+  }
+  const korrekturSenden = async (befehl, args) => {
+    try { const r = await invoke(befehl, args); if (r) { korrekturZeigen(r.korrektur); tastenZeigen(r.tasten); gespeichert(); } }
+    catch (e) { $('msg-modus').textContent = String(e); }
+  };
+  modusKnopf.addEventListener('click', () => modusAuf(modusListe.hidden));
+  modusOptionen.forEach((o, i) => {
+    o.addEventListener('click', () => {
+      modusAuf(false); modusKnopf.focus();
+      if (o.dataset.wert !== S.korrektur.modus) korrekturSenden('korrektur_modus_setzen', { wert: o.dataset.wert });
+    });
+    o.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (d) { e.preventDefault(); modusOptionen[(i + d + modusOptionen.length) % modusOptionen.length].focus(); }
+    });
+  });
+  document.addEventListener('mousedown', e => {
+    if (!modusListe.hidden && !e.target.closest('#k-modus')) modusAuf(false);
+    if (!anbieterListe.hidden && !e.target.closest('.st-auswahl')) anbieterAuf(false);
+    if (!modellListe.hidden && !e.target.closest('.st-auswahl')) modellAuf(false);
+  });
+  const quelleZeigen = wahl($('k-quelle'), wert => { if (wert !== S.korrektur.quelle) korrekturSenden('korrektur_quelle_setzen', { wert }); });
+  befehlFeld.addEventListener('change', () => korrekturSenden('korrektur_befehl_setzen', { text: befehlFeld.value.trim() }));
+  befehlFeld.addEventListener('input', () => { $('k-beispiel').hidden = befehlFeld.value === S.korrektur.beispiel; });
+  $('k-beispiel').addEventListener('click', () => { befehlFeld.value = S.korrektur.beispiel; korrekturSenden('korrektur_befehl_setzen', { text: S.korrektur.beispiel }); });
+  $('k-profil-waehlen').addEventListener('click', () => korrekturSenden('korrektur_profil_waehlen'));
+
+  // ---------- Fenster ----------
+  $('schliessen').addEventListener('click', () => invoke('einstellungen_schliessen'));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || aufnahme) return;
+    if (!modusListe.hidden) { modusAuf(false); modusKnopf.focus(); return; }     // Esc schliesst zuerst das Dropdown
+    if (!anbieterListe.hidden) { anbieterAuf(false); anbieterKnopf.focus(); return; }
+    if (!modellListe.hidden) { modellAuf(false); return; }
+    invoke('einstellungen_schliessen');
+  });
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  // Das Fenster hat keinen Rahmen von Windows: Die Kopfzeile verschiebt es.
+  $('kopf').addEventListener('mousedown', e => { if (e.button === 0 && !e.target.closest('button')) invoke('fenster_ziehen'); });
+  laden();
+</script>
+</body>
+</html>

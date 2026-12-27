@@ -1,0 +1,20 @@
+{
+  "mainBinaryName": "VICA",
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "agentic3",
+    "copyright": "© 2026 agentic3",
+    "shortDescription": "Screenshot, Video und Ton vom Bildschirm",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English", "German"],
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "icons/installer-kopf.bmp",
+        "sidebarImage": "icons/installer-seite.bmp"
+      }
+    }
+  }
+}

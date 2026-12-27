@@ -1,0 +1,26 @@
+name: Windows · Installer lokal im Runner bauen
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: rustup toolchain install 1.94.0 --profile minimal
+      - name: NSIS-Bau prüfen, ohne Upload oder Veröffentlichung
+        shell: pwsh
+        env:
+          RUSTUP_TOOLCHAIN: '1.94.0'
+        run: .\app\scripts\installer-build.ps1 -TauriCli (Resolve-Path .\node_modules\@tauri-apps\cli\tauri.js).Path

@@ -1,0 +1,45 @@
+@font-face{font-family:OverlayInter;src:url(inter.woff2);font-weight:400 900;font-display:swap}
+@property --ov-orbit-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+:root{
+  color-scheme:dark;
+  --ov-core:#171d27;--ov-core-top:#1b232f;--ov-text:#f1f4f8;--ov-muted:#a0aab9;
+  --ov-line:rgba(223,234,247,.10);--ov-signal:#fe3104;--ov-edge:rgba(255,255,255,.29);
+  --ov-frame:linear-gradient(132deg,rgba(245,250,255,.28),rgba(214,228,245,.10) 38%,rgba(18,26,38,.11) 70%,rgba(223,236,255,.19));
+  --ov-frame-highlight:rgba(255,255,255,.48);--ov-frame-lowlight:rgba(255,255,255,.06);
+  --ov-orbit-duration:5.2s;--ov-pulse-duration:2.6s;
+  --ov-orbit-hot:color-mix(in srgb,var(--ov-signal) 88%,white);
+  --ov-tint:rgba(203,217,238,.04);--ov-control:rgba(203,217,238,.13);
+  --ov-success:#b8d5c6;--ov-record:#eeb29f;--ov-warn:#e2c9a4;
+  --ov-button:#dce5f2;--ov-button-hover:#f2f6fd;--ov-button-text:#202b3c;
+  --ov-input:rgba(12,19,29,.32);--ov-focus:rgba(183,201,230,.55);
+  --ov-radius:10px;--ov-frame-radius:17px;--ov-font:OverlayInter,'Segoe UI',system-ui,sans-serif;
+  --ov-dim:rgba(13,20,30,.38);--ov-selection:#cdd9e9;
+  --ov-bottom-gap:48px;
+}
+*{box-sizing:border-box}html,body{margin:0;background:transparent;color:var(--ov-text);font:400 13px/1.5 var(--ov-font);overflow:hidden}
+[hidden],.versteckt{display:none!important}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible{outline:2px solid var(--ov-focus);outline-offset:3px}svg.ov-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ov-window{padding:14px 16px 20px}.ov-glass{padding:6px;border:1px solid var(--ov-edge);border-radius:var(--ov-frame-radius);background:var(--ov-frame);backdrop-filter:blur(22px) saturate(.65);box-shadow:inset 0 1px 0 var(--ov-frame-highlight),inset 0 -1px 0 var(--ov-frame-lowlight);position:relative;isolation:isolate}
+/* Der Glasrand bleibt neutral. Nur ein transparenter Lichtschweif wandert aussen herum. */
+.ov-glass::before,.ov-glass::after{
+  content:'';position:absolute;inset:-3px;padding:2px;border-radius:calc(var(--ov-frame-radius) + 3px);pointer-events:none;
+  background:conic-gradient(from var(--ov-orbit-angle),transparent 0deg 200deg,color-mix(in srgb,var(--ov-signal) 8%,transparent) 230deg,color-mix(in srgb,var(--ov-signal) 45%,transparent) 270deg,var(--ov-signal) 300deg,var(--ov-orbit-hot) 312deg,color-mix(in srgb,var(--ov-signal) 35%,transparent) 328deg,transparent 344deg 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:ov-orbit var(--ov-orbit-duration) linear infinite,ov-pulse var(--ov-pulse-duration) ease-in-out infinite;
+}
+.ov-glass::before{inset:-7px;padding:6px;border-radius:calc(var(--ov-frame-radius) + 7px);filter:blur(4px);opacity:.32;animation-name:ov-orbit,ov-halo}
+.ov-glass::after{opacity:.85}
+@keyframes ov-orbit{from{--ov-orbit-angle:0deg}to{--ov-orbit-angle:360deg}}
+@keyframes ov-pulse{0%,100%{opacity:.48}50%{opacity:1}}
+@keyframes ov-halo{0%,100%{opacity:.14}50%{opacity:.52}}
+.ov-card{background:linear-gradient(135deg,var(--ov-core-top),var(--ov-core) 60%);border:1px solid rgba(5,12,22,.75);border-radius:var(--ov-radius);box-shadow:inset 0 1px 0 rgba(255,255,255,.045);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100dvh - 42px)}
+.ov-head{display:flex;align-items:center;gap:11px;padding:17px 20px 16px;flex:none}.ov-tool-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;border:1px solid var(--ov-control);background:var(--ov-tint);color:var(--ov-button)}.ov-title{display:flex;align-items:baseline;gap:9px;flex:1;min-width:0}.ov-title strong{font-size:12px;font-weight:600;letter-spacing:.015em}.ov-title span{font-size:11px;color:var(--ov-muted)}
+.ov-icon-button{width:30px;height:30px;display:grid;place-items:center;border:1px solid transparent;background:none;border-radius:6px;color:var(--ov-muted);padding:0}.ov-icon-button svg{width:16px;height:16px}.ov-icon-button:hover{background:var(--ov-tint);border-color:var(--ov-control);color:var(--ov-text)}
+.ov-body{padding:0 20px 20px;overflow:auto;min-height:0}.ov-foot{border-top:1px solid var(--ov-line);background:rgba(13,20,30,.18);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:55px;flex:none;flex-wrap:wrap}
+.ov-status{display:flex;align-items:center;gap:7px;color:var(--ov-muted);font-size:11px;min-width:0;line-height:1.5}.ov-status:before{content:'';width:5px;height:5px;background:currentColor;border-radius:50%;flex:none}.ov-status[data-kind=success]{color:var(--ov-success)}.ov-status[data-kind=error]{color:var(--ov-warn)}.ov-status[data-kind=record]{color:var(--ov-record)}.ov-status[data-kind=busy]:before{width:11px;height:11px;border:1.5px solid var(--ov-control);border-top-color:currentColor;background:transparent;animation:ov-spin 1s linear infinite}
+.ov-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-left:auto}.ov-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--ov-tint);border:1px solid var(--ov-control);border-radius:6px;padding:7px 10px;font-size:11px;min-height:32px;color:var(--ov-button)}.ov-action svg{width:14px;height:14px}.ov-action:hover:not(:disabled){background:var(--ov-control)}.ov-primary{background:var(--ov-button);border-color:var(--ov-button);color:var(--ov-button-text)}.ov-primary:hover:not(:disabled){background:var(--ov-button-hover)}.ov-quiet{background:none;border-color:transparent;color:var(--ov-muted)}
+.ov-entry{display:flex;align-items:flex-end;gap:9px;background:var(--ov-input);border:1px solid var(--ov-control);border-radius:7px;padding:12px;margin:5px 0 2px}.ov-entry:focus-within{border-color:var(--ov-focus)}.ov-entry textarea,.ov-entry input{width:100%;min-width:0;resize:none;border:0;background:transparent;color:var(--ov-text);line-height:1.6;font-size:14px;outline:none;min-height:45px;padding:0}.ov-entry textarea::placeholder,.ov-entry input::placeholder{color:var(--ov-muted)}.ov-send{width:32px;height:32px;border:0;border-radius:5px;background:var(--ov-button);color:var(--ov-button-text);display:grid;place-items:center;flex:none}
+.ov-answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:13px;color:var(--ov-text);border-top:1px solid var(--ov-line);padding-top:17px;margin:18px 0 0;max-height:350px;overflow:auto;user-select:text}.ov-question{font-size:16px;line-height:1.6;overflow-wrap:anywhere;margin:4px 0 18px}.ov-context{display:flex;align-items:center;gap:12px;border:1px solid var(--ov-line);background:var(--ov-tint);border-radius:7px;padding:9px;margin-bottom:13px}.ov-context img{width:56px;height:39px;object-fit:cover;border:1px solid var(--ov-control);border-radius:3px}.ov-context strong{display:block;font-size:11px;font-weight:500}.ov-context small{font-size:10px;color:var(--ov-muted)}.ov-context .ov-icon-button{margin-left:auto}
+.ov-error{display:flex;align-items:flex-start;gap:12px;background:var(--ov-tint);border:1px solid var(--ov-control);border-radius:7px;padding:15px;margin-top:12px;color:var(--ov-warn)}.ov-error p{font-size:12px;line-height:1.7;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.ov-error svg{flex:none;margin-top:2px}.ov-record-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}.ov-timer{color:var(--ov-muted);font-size:12px;font-variant-numeric:tabular-nums}.ov-meter{height:56px;width:100%;display:block}.ov-device{display:flex;align-items:center;gap:6px;justify-content:center;font-size:11px;color:var(--ov-muted);overflow-wrap:anywhere}.ov-device svg{width:13px;height:13px}.ov-source{display:inline-flex;align-items:center;gap:6px;background:var(--ov-tint);border:1px solid var(--ov-control);border-radius:5px;color:var(--ov-muted);font-size:11px;padding:6px 9px;margin-top:14px;text-align:left}.ov-source svg{width:13px;height:13px}.ov-help{color:var(--ov-muted);font-size:10px;line-height:1.6}.ov-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@keyframes ov-spin{to{transform:rotate(360deg)}}@media(max-width:480px){.ov-head{padding:14px}.ov-body{padding:0 14px 16px}.ov-foot{padding:11px 12px}.ov-title{gap:6px}.ov-title span{font-size:10px}.ov-window{padding:10px}.ov-glass{padding:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
